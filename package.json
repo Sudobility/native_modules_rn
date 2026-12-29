@@ -1,0 +1,72 @@
+{
+  "name": "@sudobility/native_modules_rn",
+  "version": "0.0.1",
+  "description": "The Sudobility fleet's React Native native modules: device layout (iOS), web auth (macOS, Windows), in-app review (macOS)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "react-native": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./dist/index.js",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "ios",
+    "macos",
+    "windows",
+    "!windows/.gitignore",
+    "react-native.config.cjs",
+    "native_modules_rn.podspec",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/fix-esm-imports.mjs",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern node_modules --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --ignore-pattern dist --ignore-pattern node_modules --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "verify": "bun run format:check && bun run typecheck && bun run lint && bun run test:unit && bun run build",
+    "prepublishOnly": "bun run clean && bun run verify"
+  },
+  "keywords": ["react-native", "native-modules", "ios", "macos", "windows"],
+  "author": "Sudobility",
+  "license": "BUSL-1.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sudobility/native_modules_rn.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.72.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "~10.0.1",
+    "@types/node": "~26.6.5",
+    "@types/react": "~19.3.0",
+    "@typescript-eslint/eslint-plugin": "~8.72.0",
+    "@typescript-eslint/parser": "~8.72.0",
+    "eslint": "~10.13.0",
+    "eslint-config-prettier": "~10.1.8",
+    "eslint-plugin-prettier": "~5.5.7",
+    "eslint-plugin-react-hooks": "~7.1.1",
+    "eslint-plugin-react-refresh": "~0.4.26",
+    "prettier": "~3.9.10",
+    "react": "~19.3.1",
+    "react-native": "0.83.10",
+    "typescript": "~6.0.3",
+    "vitest": "~4.1.12"
+  }
+}
